@@ -17,7 +17,6 @@ __pycache__/
 
 # Env
 .env
-env.sample
 
 # Editor/IDE
 .vscode/
