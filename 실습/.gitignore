@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# venv
+.venv/
+
+# macOS
+.DS_Store
+.Trashes
+
+# Logs
+*.log
+*.out.log
+*.err.log
+
+# Env
+.env
+env.sample
+
+# Editor/IDE
+.vscode/
+.cursor/
+
+# Cache
+.cache/
+.ipython/
+.jupyter/
+.matplotlib/
+
+# Other
+*.swp 
