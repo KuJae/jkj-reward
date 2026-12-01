@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/security/Pausable.sol";
+import "@openzeppelin/contracts/utils/Pausable.sol";
 
 contract JKJToken is ERC20, Ownable, Pausable {
     // 댓글 보상 설정
@@ -51,13 +51,14 @@ contract JKJToken is ERC20, Ownable, Pausable {
     }
 
     /**
-     * @dev 토큰 전송 전에 컨트랙트가 일시 중지되었는지 확인합니다.
+     * @dev 토큰 전송(발행/소각 포함) 전에 컨트랙트가 일시 중지되었는지 확인합니다.
+     * OpenZeppelin v5에서는 _beforeTokenTransfer 대신 _update를 override합니다.
      */
-    function _beforeTokenTransfer(address from, address to, uint256 amount)
+    function _update(address from, address to, uint256 value)
         internal
         override
         whenNotPaused
     {
-        super._beforeTokenTransfer(from, to, amount);
+        super._update(from, to, value);
     }
 }
